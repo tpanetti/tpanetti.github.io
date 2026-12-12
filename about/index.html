@@ -65,17 +65,21 @@
 
     <main class="page">
       <header class="page-head">
-        <p class="hero-kicker"><span class="dot">●</span> 01 / about</p>
         <h1 class="page-title">About Me</h1>
       </header>
 
       <div class="about-panel">
         <figure class="about-figure">
-          <img
-            class="about-image"
-            src="../data/tom.png"
-            alt="Thomas Panetti"
-          />
+          <picture>
+            <source srcset="../data/tom-720.webp" type="image/webp" />
+            <img
+              class="about-image"
+              src="../data/tom-720.jpg"
+              width="720"
+              height="720"
+              alt="Thomas Panetti sitting on a log in front of a waterfall"
+            />
+          </picture>
           <figcaption class="about-figcaption">
             fig. 01 — the maintainer
           </figcaption>
@@ -93,6 +97,11 @@
             family, exploring new places, hiking, photography, brewing beer,
             reading, and listening to music.
           </p>
+          <nav class="about-next" aria-label="More">
+            <a href="../data/Resume.pdf" target="_blank" rel="noopener noreferrer">Resume / CV ↗</a>
+            <a href="https://github.com/tpanetti" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="../photography/">Photography →</a>
+          </nav>
         </div>
       </div>
     </main>
