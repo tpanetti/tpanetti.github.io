@@ -142,7 +142,7 @@ window.fetch=async (input,opts)=>{
    if(!r.ok)throw Error("Engine unavailable")
    return new Response(r.body.pipeThrough(new DecompressionStream("gzip")),{headers:{"Content-Type":"application/wasm","Content-Length":"39514754"}})
  }
- if (typeof input==="string" && input.endsWith("index.pck")) input+="?v=455ebf4f22f1";
+ if (typeof input==="string" && input.endsWith("index.pck")) input+="?v=eb1f674d9b6f";
  return nativeFetch(input,opts)
 }
 </script><script src="index.js"></script>
