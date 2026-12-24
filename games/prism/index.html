@@ -108,6 +108,33 @@ body {
 		</div>
 
 		<script>
+// Browsers stop drawing a tab that is hidden or covered, which would freeze a
+// shared run for everyone when its host looks away. While the game has PRISM_LIVE
+// set, a worker keeps time and steps in whenever drawing has stopped.
+const drawFrame=window.requestAnimationFrame.bind(window)
+let queued=new Map(),frameId=0,clock=null,live=false,lastDrawn=0
+window.requestAnimationFrame=fn=>{
+ const id=++frameId
+ queued.set(id,fn)
+ drawFrame(now=>{lastDrawn=performance.now();const mine=queued.get(id);if(mine){queued.delete(id);mine(now)}})
+ return id
+}
+window.cancelAnimationFrame=id=>queued.delete(id)
+Object.defineProperty(window,"PRISM_LIVE",{get:()=>live,set:on=>{
+ live=on
+ if(on&&!clock){
+   clock=new Worker(URL.createObjectURL(new Blob(["onmessage=()=>setTimeout(()=>postMessage(0),30)"],{type:"text/javascript"})))
+   clock.onmessage=()=>{
+     const now=performance.now()
+     if(now-lastDrawn>250){
+       const due=queued;queued=new Map()
+       for(const fn of due.values())fn(now)
+     }
+     if(clock)clock.postMessage(0) // ask for the next beat only once this one is done
+   }
+   clock.postMessage(0)
+ }else if(!on&&clock){clock.terminate();clock=null}
+}})
 const nativeFetch=window.fetch.bind(window)
 window.fetch=async (input,opts)=>{
  if (typeof input==="string" && input.endsWith("index.wasm")) {
@@ -115,12 +142,12 @@ window.fetch=async (input,opts)=>{
    if(!r.ok)throw Error("Engine unavailable")
    return new Response(r.body.pipeThrough(new DecompressionStream("gzip")),{headers:{"Content-Type":"application/wasm","Content-Length":"39514754"}})
  }
- if (typeof input==="string" && input.endsWith("index.pck")) input+="?v=b5dba6f77e49";
+ if (typeof input==="string" && input.endsWith("index.pck")) input+="?v=455ebf4f22f1";
  return nativeFetch(input,opts)
 }
 </script><script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":412284,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":413548,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
