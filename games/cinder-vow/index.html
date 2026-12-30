@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cinder Vow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="view"></canvas><div id="shade"></div>
+<header>
+<div id="stats"><div class="crest"><svg viewBox="0 0 50 60"><path d="M25 2L46 17V36L25 58 4 36V17Z" fill="#151520" stroke="currentColor" stroke-width="2"/><path d="M24 45V25L13 22 21 21 25 10 29 21 37 22 26 25V45L25 49Z" fill="currentColor"/><path d="M11 29L19 38V29M39 29L31 38V29" fill="none" stroke="currentColor"/></svg></div>
+<div><div class="row">Vesper <small id="lv"></small></div><div class="hp"><i id="health"></i><b id="hp"></b></div><div id="focus"></div></div></div>
+<div id="place"><small id="chapter"></small><div id="room"></div></div>
+<div id="tools"><span id="seals"></span><button id="pause" aria-label="Pause and controls">Ⅱ</button></div>
+</header>
+<div id="guide"></div><div id="stick"><div></div></div><div id="look">Drag to look</div>
+<section id="fight" hidden><div id="foe"><small id="intent"></small><div id="enemy"></div><div class="hp"><i id="bar"></i><b id="ehp"></b></div></div>
+<div id="commands"><div id="log"></div><div id="actions"></div></div></section>
+<dialog id="panel"></dialog>
+<script src="Vec.js"></script><script src="SV.js"></script><script src="physics.js"></script><script type="module" src="game.js"></script></body></html>

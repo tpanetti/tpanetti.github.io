@@ -1,0 +1,14 @@
+CINDER VOW
+An original browser RPG. Code distributed under GNU GPL v2 (GNU.md).
+The JavaScript source is served directly as game.js, world.js, physics.js,
+SV.js and Vec.js alongside index.html and style.css.
+
+Quake engine by id Software. WebQuake port by SiPlus and contributors.
+https://github.com/SiPlus/WebQuake/tree/917617ffdfe42fa9dca41bf1762f16a2e71f2d7b
+Vec.js and selected SV.js physics functions from WebQuake, GPL v2.
+SV.js reduced to movement, acceleration, velocity clipping and hull tracing.
+Custom runtime clip hulls, host, camera, game rules and renderer integration.
+No original Quake game assets required.
+
+Rendering via Three.js r180, MIT (three-license.txt).
+https://github.com/mrdoob/three.js/tree/r180
