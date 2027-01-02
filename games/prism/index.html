@@ -175,9 +175,9 @@ window.fetch=async (input,opts)=>{
  return nativeFetch(input,opts)
 }
 // Both parts are kept by the browser under this build's name, because not every browser keeps a piece of a file.
-const PACK="index.pck?v=f7b0b8bdecb7",CORE=6074608,TOTAL=11571712
-window.PRISM_BUILD="f7b0b8bdecb7"
-const shelf=window.caches?caches.open("prism").then(async c=>{for(const k of await c.keys())if(!k.url.includes("f7b0b8bdecb7"))c.delete(k);return c}).catch(()=>null):Promise.resolve(null)
+const PACK="index.pck?v=3dffc2acb404",CORE=6075408,TOTAL=11572512
+window.PRISM_BUILD="3dffc2acb404"
+const shelf=window.caches?caches.open("prism").then(async c=>{for(const k of await c.keys())if(!k.url.includes("3dffc2acb404"))c.delete(k);return c}).catch(()=>null):Promise.resolve(null)
 async function part(which,opts){
  const size=which?TOTAL-CORE:CORE,name=PACK+"&part="+which,kept=await shelf
  const hit=kept&&await kept.match(name).catch(()=>null)
@@ -202,7 +202,7 @@ window.PRISM_FETCH_REST=async()=>{
 }
 </script><script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6074608,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6075408,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
