@@ -135,6 +135,15 @@ Object.defineProperty(window,"PRISM_LIVE",{get:()=>live,set:on=>{
    clock.postMessage(0)
  }else if(!on&&clock){clock.terminate();clock=null}
 }})
+// Once a frame the engine asks the graphics chip whether its scissor is on, and everything stands still until it answers.
+// It is this page that switches it, so the page remembers.
+for(const Kind of [window.WebGL2RenderingContext,window.WebGLRenderingContext]){
+ if(!Kind)continue
+ const gl=Kind.prototype,SCISSOR=3089,on=gl.enable,off=gl.disable,ask=gl.getParameter
+ gl.enable=function(what){if(what===SCISSOR)this.scissorOn=true;on.call(this,what)}
+ gl.disable=function(what){if(what===SCISSOR)this.scissorOn=false;off.call(this,what)}
+ gl.getParameter=function(what){return what===SCISSOR&&this.scissorOn!==undefined&&!this.isContextLost()?this.scissorOn:ask.call(this,what)}
+}
 // Out of sight, out of hearing. The game hears about it at once, since drawing stops with the tab.
 const voices=[]
 for(const name of ["AudioContext","webkitAudioContext"]){
